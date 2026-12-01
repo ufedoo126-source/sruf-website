@@ -1,5 +1,5 @@
 import { formatPrice } from "@/lib/format";
-import { coverImage } from "@/lib/product";
+import { coverImage, effectivePrice } from "@/lib/product";
 import type { CartLine, Currency } from "@/lib/types";
 
 type Props = {
@@ -52,7 +52,7 @@ export default function CartDrawer({ open, onClose, lines, currency, totalNGN, o
                     <div className="flex-1">
                       <p className="text-sm font-semibold">{product.name}</p>
                       <p className="text-muted text-sm">
-                        {color ? `${color} · ` : ""}Size: {size} · {formatPrice(product.price_ngn, currency)}
+                        {color ? `${color} · ` : ""}Size: {size} · {formatPrice(effectivePrice(product), currency)}
                       </p>
                       <div className="mt-3 inline-flex items-center border border-line">
                         <button onClick={() => onChange(key, -1)} className="px-3 py-1" aria-label="Decrease">

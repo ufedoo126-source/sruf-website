@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   const ids = [...new Set(items.map((i) => i.productId as string))];
   const { data: prods, error: prodErr } = await supabaseAdmin
     .from("products")
-    .select("id, name, price_ngn, sizes, colors, active")
+    .select("id, name, price_ngn, sale_price_ngn, sizes, colors, active")
     .in("id", ids);
 
   if (prodErr || !prods) return bad("Could not check your items. Please try again.", 500);
@@ -91,7 +91,11 @@ export async function POST(req: Request) {
       return bad("Some items in your bag are no longer available. Please remove them and try again.");
     }
 
-    const price = Number(p.price_ngn);
+    // The sale price applies only when it is set and lower than the normal price
+    const regular = Number(p.price_ngn);
+    const saleRaw = p.sale_price_ngn === null || p.sale_price_ngn === undefined ? null : Number(p.sale_price_ngn);
+    const price = saleRaw !== null && saleRaw > 0 && saleRaw < regular ? saleRaw : regular;
+
     subtotal += price * (i.qty as number);
     lines.push({
       product_id: p.id,
@@ -99,7 +103,8 @@ export async function POST(req: Request) {
       size: i.size,
       color: chosen,
       qty: i.qty,
-      price_ngn: price,
+      price_ngn: price, // what the customer pays
+      original_price_ngn: regular, // the normal price, for your records
     });
   }
 

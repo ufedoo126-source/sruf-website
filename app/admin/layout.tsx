@@ -101,6 +101,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const links = [
     { href: "/admin/orders", label: "Orders" },
     { href: "/admin/products", label: "Products" },
+    { href: "/admin/sale", label: "Sale" },
     { href: "/admin/categories", label: "Categories" },
   ];
 

@@ -23,6 +23,7 @@ export type Product = {
   description: string | null; // the write-up
   details: string[]; // e.g. "Material: 100% cotton"
   price_ngn: number;
+  sale_price_ngn: number | null; // set during a sale, otherwise null
   image_urls: string[];
   sizes: string[];
   colors: ProductColor[];

@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/components/StoreShell";
+import Price from "@/components/Price";
 import { formatPrice } from "@/lib/format";
-import { coverImage, isSoldOut } from "@/lib/product";
+import { coverImage, discountPercent, effectivePrice, isOnSale, isSoldOut } from "@/lib/product";
 import type { Category, Product } from "@/lib/types";
 
 type Props = {
@@ -54,7 +55,7 @@ export default function ProductView({ product, category, related }: Props) {
     ? "Choose a colour"
     : !size
     ? "Choose a size"
-    : `Add to bag — ${formatPrice(product.price_ngn * qty, currency)}`;
+    : `Add to bag — ${formatPrice(effectivePrice(product) * qty, currency)}`;
 
   const labelClass = "text-muted mb-2 block text-[11px] font-semibold uppercase tracking-[0.2em]";
 
@@ -81,6 +82,14 @@ export default function ProductView({ product, category, related }: Props) {
                 {product.tag}
               </span>
             )}
+            {isOnSale(product) && (
+              <span
+                className="absolute right-3 top-3 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em]"
+                style={{ background: "#000", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }}
+              >
+                -{discountPercent(product)}%
+              </span>
+            )}
           </div>
 
           {gallery.length > 1 && (
@@ -105,7 +114,9 @@ export default function ProductView({ product, category, related }: Props) {
         {/* Info */}
         <div>
           <h1 className="font-display text-5xl leading-none md:text-6xl">{product.name}</h1>
-          <p className="mt-3 text-xl">{formatPrice(product.price_ngn, currency)}</p>
+          <p className="mt-3 text-xl">
+            <Price product={product} currency={currency} />
+          </p>
 
           {hasColors && (
             <div className="mt-8">
@@ -237,7 +248,9 @@ export default function ProductView({ product, category, related }: Props) {
                     )}
                   </div>
                   <h3 className="mt-3 text-sm font-semibold">{p.name}</h3>
-                  <p className="text-muted text-sm">{formatPrice(p.price_ngn, currency)}</p>
+                  <p className="text-sm">
+                    <Price product={p} currency={currency} />
+                  </p>
                 </Link>
               );
             })}

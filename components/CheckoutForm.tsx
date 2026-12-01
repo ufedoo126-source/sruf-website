@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatPrice } from "@/lib/format";
+import { effectivePrice } from "@/lib/product";
 import { store } from "@/lib/store";
 import type { CartLine, Currency } from "@/lib/types";
 

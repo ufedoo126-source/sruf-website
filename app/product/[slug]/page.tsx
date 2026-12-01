@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { normalizeProduct } from "@/lib/product";
+import { getBanner } from "@/lib/settings";
 import StoreShell from "@/components/StoreShell";
 import ProductView from "@/components/ProductView";
 import type { Category, Product } from "@/lib/types";
@@ -45,7 +46,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const product = await getProduct(slug);
   if (!product) notFound();
 
-  const catRes = await supabase.from("categories").select("*").order("sort_order").order("name");
+  const [catRes, banner] = await Promise.all([
+    supabase.from("categories").select("*").order("sort_order").order("name"),
+    getBanner(),
+  ]);
   const categories = (catRes.data ?? []) as Category[];
   const category = categories.find((c) => c.id === product.category_id) ?? null;
 
@@ -63,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <StoreShell categories={categories}>
+    <StoreShell categories={categories} banner={banner}>
       <ProductView product={product} category={category} related={related} />
     </StoreShell>
   );

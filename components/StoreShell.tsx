@@ -3,8 +3,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
-import { normalizeProduct } from "@/lib/product";
+import { effectivePrice, normalizeProduct } from "@/lib/product";
+import type { Banner } from "@/lib/settings";
 import type { CartLine, Category, Currency, Product } from "@/lib/types";
+import SaleBanner from "@/components/SaleBanner";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Header from "@/components/Header";
 import MenuDrawer from "@/components/MenuDrawer";
@@ -35,10 +37,12 @@ const lineKey = (productId: string, size: string, color: string | null) => `${pr
 
 export default function StoreShell({
   categories,
+  banner = null,
   initialFilter = "all",
   children,
 }: {
   categories: Category[];
+  banner?: Banner | null;
   initialFilter?: string;
   children: React.ReactNode;
 }) {
@@ -53,7 +57,8 @@ export default function StoreShell({
   const [menuOpen, setMenuOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
-  // Load the saved currency and bag once. Anything deleted or hidden since is dropped.
+  // Load the saved currency and bag once. Anything deleted or hidden since is dropped,
+  // and prices (including sale prices) are refreshed from the database.
   useEffect(() => {
     async function init() {
       try {
@@ -125,7 +130,7 @@ export default function StoreShell({
   }, [menuOpen, cartOpen, checkoutOpen]);
 
   const count = cart.reduce((n, l) => n + l.qty, 0);
-  const totalNGN = cart.reduce((n, l) => n + l.product.price_ngn * l.qty, 0);
+  const totalNGN = cart.reduce((n, l) => n + effectivePrice(l.product) * l.qty, 0);
 
   function changeCurrency(c: Currency) {
     setCurrency(c);
@@ -168,6 +173,7 @@ export default function StoreShell({
 
   return (
     <StoreContext.Provider value={{ currency, filter, setFilter, goShop, addToCart }}>
+      {banner && banner.enabled && <SaleBanner text={banner.text} />}
       <AnnouncementBar currency={currency} onCurrency={changeCurrency} />
       <Header count={count} onMenu={() => setMenuOpen(true)} onCart={() => setCartOpen(true)} />
       <MenuDrawer
