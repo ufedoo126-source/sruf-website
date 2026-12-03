@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Price from "@/components/Price";
-import { coverImage, discountPercent, isOnSale } from "@/lib/product";
+import { coverImage } from "@/lib/product";
 import type { Category, Currency, Product } from "@/lib/types";
 
 type Props = {
@@ -53,14 +53,6 @@ export default function ProductGrid({ products, categories, filter, currency, on
                   {p.tag && (
                     <span className="bg-brand absolute left-2 top-2 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em]">
                       {p.tag}
-                    </span>
-                  {false && isOnSale(p) && (
-                  
-                    <span
-                      className="absolute right-2 top-2 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.15em]"
-                      style={{ background: "#000", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }}
-                    >
-                      -{discountPercent(p)}%
                     </span>
                   )}
                 </div>
