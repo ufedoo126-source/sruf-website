@@ -82,7 +82,7 @@ export default function ProductView({ product, category, related }: Props) {
                 {product.tag}
               </span>
             )}
-            {isOnSale(product) && (
+            {false && isOnSale(product) && (
               <span
                 className="absolute right-3 top-3 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em]"
                 style={{ background: "#000", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }}

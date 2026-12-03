@@ -54,8 +54,8 @@ export default function ProductGrid({ products, categories, filter, currency, on
                     <span className="bg-brand absolute left-2 top-2 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em]">
                       {p.tag}
                     </span>
-                  )}
-                  {isOnSale(p) && (
+                  {false && isOnSale(p) && (
+                  
                     <span
                       className="absolute right-2 top-2 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.15em]"
                       style={{ background: "#000", color: "#fff", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.35)" }}
